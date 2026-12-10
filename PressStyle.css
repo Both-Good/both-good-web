@@ -250,6 +250,27 @@ ul {
   }
 }
 
+/* screenshot gallery: two columns, first shot full width */
+.shot-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 12px;
+}
+.shot-grid a { display: block; min-width: 0; padding: 0; border: none; background: none; }
+.shot-grid a.hero { grid-column: 1 / -1; }
+.shot-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+@media (max-width: 480px) {
+    .shot-grid { grid-template-columns: 1fr; }
+}
+
 /* ===== BACKGROUND TEST: brick wall instead of the stars =====
    To go back to stars, delete this block. */
 body {
