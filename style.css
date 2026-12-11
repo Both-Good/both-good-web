@@ -9,10 +9,18 @@ body {
 
     margin: 0;
     animation: backgroundChange 2s infinite alternate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background-image: url('imgs/starBg_0.jpg');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    background-repeat: no-repeat;
+    transform: translateZ(0);
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     image-rendering: -moz-crisp-edges;
@@ -468,6 +476,6 @@ b, strong {
 
 /* ===== BACKGROUND TEST: brick wall instead of the stars =====
    To go back to stars, delete this block. */
-body {
+body::before {
     background-image: url('imgs/brickBg.png');
 }

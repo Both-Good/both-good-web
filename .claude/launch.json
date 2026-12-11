@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/lcivi/AppData/Local/Temp/claude/s/382009729169/scratchpad/serve.js", ".", "8765"],
+      "port": 8765
+    }
+  ]
+}

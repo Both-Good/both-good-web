@@ -8,13 +8,21 @@ body {
     text-align: center;
     
     animation: backgroundChange 2s infinite alternate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     background-image: url('imgs/starBg_0.jpg');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* same as style.css, so the stars stay window-sized on long pages */
+    background-repeat: no-repeat;
+    transform: translateZ(0);
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    image-rendering: -moz-crisp-edges; 
+    image-rendering: -moz-crisp-edges;
     image-rendering: -o-crisp-edges;
 }
 
@@ -208,6 +216,22 @@ ul {
 
 /* === Mobile responsiveness === */
 @media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .container,
+  .hero-image img,
+  .footer-art img {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .fact-sheet-col-1,
+  .fact-sheet-col-2 {
+    padding: 12px;
+  }
+
   /* Stack all flex containers vertically */
   .flex-container {
     flex-direction: column !important;
@@ -273,6 +297,6 @@ ul {
 
 /* ===== BACKGROUND TEST: brick wall instead of the stars =====
    To go back to stars, delete this block. */
-body {
+body::before {
     background-image: url('imgs/brickBg.png');
 }
